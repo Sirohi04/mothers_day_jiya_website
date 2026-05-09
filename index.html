@@ -1,0 +1,868 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Mother's Day Mamma</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top, #fff1f7, #ffc1d8, #ff91bb, #ffdde9);
+      color: #7a1748;
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 3000;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #ff2f87;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 47, 135, 0.25);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      filter: blur(10px);
+      animation: orbMove 9s ease-in-out infinite alternate;
+    }
+
+    .hero-content {
+      z-index: 5;
+      max-width: 900px;
+      padding: 35px 26px;
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 25px 70px rgba(255, 70, 130, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero-photo {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 6px solid rgba(255,255,255,0.85);
+      box-shadow: 0 18px 45px rgba(255, 47, 135, 0.35);
+      margin-bottom: 18px;
+      animation: heartbeat 2.5s infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 88px);
+      line-height: 1.05;
+      color: #ff2f87;
+      text-shadow: 0 8px 25px rgba(255, 47, 135, 0.35);
+      margin-bottom: 15px;
+    }
+
+    .hero h2 {
+      font-size: clamp(19px, 4vw, 34px);
+      color: #8b1552;
+      margin-bottom: 18px;
+      min-height: 45px;
+    }
+
+    .hero p {
+      font-size: clamp(15px, 2vw, 20px);
+      color: #7a1748;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      border: none;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff4f9a, #ff7eb3);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 47, 135, 0.35);
+      transition: 0.3s;
+      margin: 6px;
+    }
+
+    .btn:hover, .btn:active {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 15px 35px rgba(255, 47, 135, 0.45);
+    }
+
+    .balloon {
+      position: absolute;
+      width: 74px;
+      height: 94px;
+      border-radius: 50% 50% 45% 45%;
+      cursor: pointer;
+      z-index: 4;
+      animation: floatUp 10s linear infinite;
+      box-shadow: inset -10px -15px 25px rgba(0, 0, 0, 0.12), 0 12px 25px rgba(255, 64, 129, 0.25);
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -75px;
+      width: 2px;
+      height: 75px;
+      background: rgba(120, 20, 70, 0.45);
+    }
+
+    .balloon::before {
+      content: '♡';
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 30px;
+    }
+
+    .b1 { background: #ff5fa2; left: 7%; animation-delay: 0s; }
+    .b2 { background: #ffb3d1; left: 22%; animation-delay: 2s; }
+    .b3 { background: #ff4081; left: 70%; animation-delay: 1s; }
+    .b4 { background: #f48fb1; left: 86%; animation-delay: 3s; }
+    .b5 { background: #ec6fae; left: 48%; animation-delay: 4s; }
+
+    .petal {
+      position: fixed;
+      top: -20px;
+      width: 14px;
+      height: 14px;
+      background: #ff8fbd;
+      border-radius: 100% 0 100% 0;
+      opacity: 0.8;
+      z-index: 1;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    .section {
+      padding: 85px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section h2 {
+      font-size: clamp(32px, 5vw, 55px);
+      color: #ff2f87;
+      margin-bottom: 18px;
+    }
+
+    .section > p {
+      font-size: 18px;
+      margin-bottom: 28px;
+      color: #7a1748;
+    }
+
+    .slideshow {
+      max-width: 850px;
+      height: 480px;
+      margin: 35px auto;
+      border-radius: 35px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(255, 47, 135, 0.32);
+      border: 5px solid rgba(255, 255, 255, 0.55);
+      position: relative;
+      background: rgba(255,255,255,0.4);
+    }
+
+    .slideshow img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: 1s ease;
+    }
+
+    .slideshow img.active {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 25px;
+      padding: 22px;
+      box-shadow: 0 12px 35px rgba(255, 70, 130, 0.2);
+      transition: 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .card:hover, .card:active {
+      transform: translateY(-8px) rotateX(3deg) rotateY(-3deg);
+    }
+
+    .card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      background: #ffe4ef;
+    }
+
+    .card h3 {
+      color: #b81865;
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .card p {
+      color: #7a1748;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .envelope {
+      width: 260px;
+      height: 170px;
+      margin: 40px auto;
+      background: #ff5fa2;
+      border-radius: 18px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 15px 35px rgba(255, 47, 135, 0.35);
+      transition: 0.4s;
+    }
+
+    .envelope:hover, .envelope:active {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 130px solid transparent;
+      border-right: 130px solid transparent;
+      border-top: 90px solid #ff86ba;
+      border-radius: 18px;
+    }
+
+    .envelope span {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      z-index: 3;
+    }
+
+    .voice-box {
+      max-width: 720px;
+      margin: 35px auto 0;
+      padding: 28px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 14px 45px rgba(255, 47, 135, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .voice-circle {
+      width: 95px;
+      height: 95px;
+      margin: 20px auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff2f87, #ff9ecb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 40px;
+      box-shadow: 0 0 0 0 rgba(255, 47, 135, 0.45);
+      animation: pulse 1.8s infinite;
+      cursor: pointer;
+    }
+
+    .final {
+      min-height: 80vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 90px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final h2 {
+      font-size: clamp(38px, 7vw, 80px);
+      color: #ff2f87;
+      animation: heartbeat 1.4s infinite;
+    }
+
+    .final p {
+      font-size: 21px;
+      margin-top: 20px;
+      color: #7a1748;
+      max-width: 780px;
+      line-height: 1.7;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(90, 0, 50, 0.48);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 5000;
+      padding: 20px;
+    }
+
+    .modal.show { display: flex; }
+
+    .modal-box {
+      max-width: 540px;
+      width: 100%;
+      background: #fff5fa;
+      border-radius: 28px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 25px 80px rgba(120, 20, 70, 0.45);
+      animation: pop 0.35s ease;
+      position: relative;
+    }
+
+    .modal-box img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 22px;
+      margin-bottom: 18px;
+    }
+
+    .modal-box h2 { color: #ff2f87; margin-bottom: 10px; }
+
+    .modal-box p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #7a1748;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 17px;
+      font-size: 30px;
+      cursor: pointer;
+      color: #ff2f87;
+      z-index: 2;
+    }
+
+    .firework {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 15px white;
+      animation: firework 1.2s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes orbMove {
+      from { transform: translate(-260px, -130px) scale(1); }
+      to { transform: translate(260px, 130px) scale(1.2); }
+    }
+
+    @keyframes floatUp {
+      0% { bottom: -180px; transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(45px) rotate(8deg); }
+      100% { bottom: 110%; transform: translateX(-30px) rotate(-8deg); }
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.75); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-110vh) translateX(40px) scale(1.3); opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 47, 135, 0.45); }
+      70% { box-shadow: 0 0 0 28px rgba(255, 47, 135, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 47, 135, 0); }
+    }
+
+    @keyframes firework {
+      0% { transform: scale(0); opacity: 1; }
+      100% { transform: scale(24); opacity: 0; }
+    }
+
+    @media (max-width: 700px) {
+      .music-btn { top: 12px; right: 12px; padding: 10px 14px; font-size: 13px; }
+      .hero { padding: 70px 16px 30px; }
+      .hero-photo { width: 145px; height: 145px; }
+      .hero-content { padding: 25px 16px; border-radius: 25px; }
+      .balloon { width: 58px; height: 78px; }
+      .b2 { left: 16%; }
+      .b4 { left: 80%; }
+      .slideshow { height: 360px; border-radius: 25px; }
+      .card img { height: 320px; }
+      .modal-box p { font-size: 16px; }
+      .section { padding: 65px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="music-btn" onclick="toggleMusic()" id="musicBtn">🎵 Play Music</button>
+
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="voiceMsg">
+    <source src="voice.ogg" type="audio/ogg">
+  </audio>
+
+  <section class="hero" id="hero">
+    <div class="balloon b1" onclick="openMemory(0)"></div>
+    <div class="balloon b2" onclick="openMemory(1)"></div>
+    <div class="balloon b3" onclick="openMemory(2)"></div>
+    <div class="balloon b4" onclick="openMemory(3)"></div>
+    <div class="balloon b5" onclick="openMemory(4)"></div>
+
+    <div class="hero-content" id="tiltBox">
+      <img class="hero-photo" src="images/pic1.jpg" alt="Mamma photo">
+      <h1>Happy Mother's Day</h1>
+      <h2 id="typingText"></h2>
+      <p>For the woman who made every memory warm, every festival brighter, and every moment feel like home.</p>
+      <button class="btn" onclick="scrollToLetter()">Open Surprise 💌</button>
+      <button class="btn" onclick="playVoice()">Play Voice 🎤</button>
+      <button class="btn" onclick="startFireworks()">Fireworks 🎆</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Memories With Mamma 📸</h2>
+    <p>From childhood smiles to beautiful family moments, every picture has love inside it.</p>
+    <div class="slideshow">
+      <img class="slide active" src="images/pic2.jpg" alt="memory">
+      <img class="slide" src="images/pic3.jpg" alt="memory">
+      <img class="slide" src="images/pic4.jpg" alt="memory">
+      <img class="slide" src="images/pic5.jpg" alt="memory">
+      <img class="slide" src="images/pic6.jpg" alt="memory">
+      <img class="slide" src="images/pic7.jpg" alt="memory">
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>A Journey Of Love 🌸</h2>
+    <div class="cards">
+      <div class="card" onclick="openMemory(0)">
+        <img src="images/pic2.jpg" alt="memory">
+        <h3>Childhood Love</h3>
+        <p>From the smallest smiles to the biggest dreams, you were always there.</p>
+      </div>
+      <div class="card" onclick="openMemory(1)">
+        <img src="images/pic3.jpg" alt="memory">
+        <h3>Home In One Person</h3>
+        <p>No matter how old Jiya grows, your love will always feel like home.</p>
+      </div>
+      <div class="card" onclick="openMemory(2)">
+        <img src="images/pic4.jpg" alt="memory">
+        <h3>Family Happiness</h3>
+        <p>You did not just build a family, you built happiness around everyone.</p>
+      </div>
+      <div class="card" onclick="openMemory(3)">
+        <img src="images/pic17.jpg" alt="memory">
+        <h3>Festival Magic</h3>
+        <p>Every festival becomes beautiful because your love lights up the home.</p>
+      </div>
+      <div class="card" onclick="openMemory(4)">
+        <img src="images/pic6.jpg" alt="memory">
+        <h3>Forever Smile</h3>
+        <p>Your smile is the softest and most peaceful part of every memory.</p>
+      </div>
+      <div class="card" onclick="openMemory(5)">
+        <img src="images/pic7.jpg" alt="memory">
+        <h3>Pure Blessing</h3>
+        <p>Some people are not just family. They are blessings in human form.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="letter">
+    <h2>A Letter For Mamma 💌</h2>
+    <p>Click the envelope to read a special message.</p>
+    <div class="envelope" onclick="openLetter()">
+      <span>Open Me 💌</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Voice Message 🎤</h2>
+    <div class="voice-box">
+      <p>Tap the mic to play Jiya's special voice message for Mamma.</p>
+      <div class="voice-circle" onclick="playVoice()">🎤</div>
+      <p id="voiceText">Your voice message is ready ❤️</p>
+    </div>
+  </section>
+
+  <section class="section">
+<h2>Tap The Hearts 💕</h2>
+<p>Click for small surprise messages.</p>
+
+<button class="btn" onclick="showPopup(0)">💖</button>
+
+<button class="btn" onclick="showPopup(1)">🌷</button>
+
+<button class="btn" onclick="showPopup(2)">💕</button>
+
+<button class="btn" onclick="showPopup(3)">❤️</button>
+
+</section>
+  <section class="final" id="final">
+    <h2>I Love You Mamma ❤️</h2>
+    <p>From Jiya’s first memories to today, you have been her comfort, her strength, and her safest place. This little surprise is only a small way to say thank you for everything.</p>
+    <button class="btn" onclick="startFireworks()">Final Surprise 🎆</button>
+  </section>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modalImg" src="" alt="Memory Image">
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <script>
+    const memories = [
+      {
+        title: "Childhood Love ❤️",
+        text: "From the first little moments to every step ahead, Mamma was always there with love, care, and protection.",
+        img: "images/pic2.jpg"
+      },
+      {
+        title: "Home In One Person 🌸",
+        text: "Some places feel safe, but for Jiya, Mamma herself is the safest place in the world.",
+        img: "images/pic3.jpg"
+      },
+      {
+        title: "Family Happiness ✨",
+        text: "You did not just take care of a family, you filled it with warmth, smiles, and togetherness.",
+        img: "images/pic4.jpg"
+      },
+      {
+        title: "Festival Magic 🪔",
+        text: "Every festival, every celebration, and every small moment becomes special because of your presence.",
+        img: "images/pic17.jpg"
+      },
+      {
+        title: "Forever Smile 💖",
+        text: "Your smile is the kind of happiness that stays in the heart forever.",
+        img: "images/pic6.jpg"
+      },
+      {
+        title: "Pure Blessing ❤️",
+        text: "Mamma, you are not just loved. You are cherished, respected, and treasured every single day.",
+        img: "images/pic7.jpg"
+      }
+    ];
+
+    const typingLines = [
+      "For Jiya's most special person ❤️",
+      "For the woman who made every memory beautiful 🌸",
+      "For the smile that makes home feel complete ✨",
+      "Happy Mother's Day, Mamma 💖"
+    ];
+
+    let lineIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeText() {
+      const textElement = document.getElementById('typingText');
+      const currentLine = typingLines[lineIndex];
+      if (!deleting) {
+        textElement.innerText = currentLine.substring(0, charIndex++);
+        if (charIndex > currentLine.length + 10) deleting = true;
+      } else {
+        textElement.innerText = currentLine.substring(0, charIndex--);
+        if (charIndex === 0) {
+          deleting = false;
+          lineIndex = (lineIndex + 1) % typingLines.length;
+        }
+      }
+      setTimeout(typeText, deleting ? 55 : 95);
+    }
+
+    typeText();
+
+    function openMemory(index) {
+      const memory = memories[index];
+      document.getElementById('modalImg').src = memory.img;
+      document.getElementById('modalTitle').innerText = memory.title;
+      document.getElementById('modalText').innerText = memory.text;
+      document.getElementById('modal').classList.add('show');
+      createConfetti();
+    }
+
+    function openLetter() {
+      document.getElementById('modalImg').src = "images/pic1.jpg";
+      document.getElementById('modalTitle').innerText = "Dear Mamma 💌";
+      document.getElementById('modalText').innerText = "You are the most beautiful part of Jiya's life. Thank you for every hug, every smile, every sacrifice, and every moment where you made everything feel okay. No words can fully explain your importance, but this little surprise is made with lots of love. Happy Mother's Day, Mamma ❤️";
+      document.getElementById('modal').classList.add('show');
+      createConfetti();
+    }
+
+    const popupMemories = [
+
+{
+img:"images/pic21.jpg",
+title:"Beautiful Smile 💖",
+text:"Mamma, your smile makes every bad day feel lighter ❤️"
+},
+
+{
+img:"images/pic28.jpg",
+title:"Forever Safe 🌸",
+text:"No matter what happens, your hugs always feel like home 🥺"
+},
+
+{
+img:"images/pic27.jpg",
+title:"Pure Love 💕",
+text:"Some love never changes, and yours is the purest one ✨"
+},
+
+{
+img:"images/pic23.jpg",
+title:"My World ❤️",
+text:"Everything feels complete when family is together 💖"
+}
+
+];
+
+function showPopup(index){
+
+const memory = popupMemories[index];
+
+document.getElementById('modalImg').src = memory.img;
+
+document.getElementById('modalTitle').innerText = memory.title;
+
+document.getElementById('modalText').innerText = memory.text;
+
+document.getElementById('modal').classList.add('show');
+
+createConfetti();
+
+}    
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('show');
+    }
+
+    function scrollToLetter() {
+      document.getElementById('letter').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicBtn');
+      music.volume = 0.35;
+      if (music.paused) {
+        music.play().then(() => btn.innerText = '⏸ Pause Music').catch(() => alert('Please tap again to allow music'));
+      } else {
+        music.pause();
+        btn.innerText = '🎵 Play Music';
+      }
+    }
+
+    function playVoice() {
+      const voice = document.getElementById('voiceMsg');
+      const music = document.getElementById('bgMusic');
+      const text = document.getElementById('voiceText');
+      music.volume = 0.12;
+      voice.play().then(() => {
+        text.innerText = 'Playing voice message... ❤️';
+      }).catch(() => {
+        alert('Voice file not found. Keep voice.ogg in same folder as index.html');
+      });
+      voice.onended = () => {
+        music.volume = 0.35;
+        text.innerText = 'Your voice message is ready ❤️';
+      };
+    }
+
+    function createPetals() {
+      for (let i = 0; i < 35; i++) {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.animationDuration = Math.random() * 5 + 5 + 's';
+        petal.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(petal);
+      }
+    }
+
+    function createConfetti() {
+      for (let i = 0; i < 55; i++) {
+        const confetti = document.createElement('div');
+        confetti.style.position = 'fixed';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '-10px';
+        confetti.style.width = '10px';
+        confetti.style.height = '10px';
+        confetti.style.background = ['#ff2f87', '#ffffff', '#ffb3d1', '#ffc107'][Math.floor(Math.random() * 4)];
+        confetti.style.zIndex = '6000';
+        confetti.style.borderRadius = '50%';
+        confetti.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+        confetti.style.pointerEvents = 'none';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    function createHearts() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.innerHTML = ['💖', '💕', '🌸', '❤️'][Math.floor(Math.random() * 4)];
+        heart.style.position = 'fixed';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.bottom = '-20px';
+        heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+        heart.style.opacity = '0.8';
+        heart.style.zIndex = '2';
+        heart.style.pointerEvents = 'none';
+        heart.style.animation = 'floatHeart 6s linear forwards';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }, 850);
+    }
+
+    function startFireworks() {
+      const finalSection = document.getElementById('final');
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          const firework = document.createElement('div');
+          firework.classList.add('firework');
+          firework.style.left = Math.random() * 100 + '%';
+          firework.style.top = Math.random() * 80 + '%';
+          firework.style.background = ['#ffffff', '#ff2f87', '#ffd700', '#ff9ecb'][Math.floor(Math.random() * 4)];
+          finalSection.appendChild(firework);
+          setTimeout(() => firework.remove(), 1300);
+        }, i * 180);
+      }
+      createConfetti();
+    }
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    setInterval(() => {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }, 2800);
+
+    document.getElementById('hero').addEventListener('mousemove', (e) => {
+      const box = document.getElementById('tiltBox');
+      const x = (window.innerWidth / 2 - e.clientX) / 45;
+      const y = (window.innerHeight / 2 - e.clientY) / 45;
+      box.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
+    });
+
+    document.getElementById('hero').addEventListener('mouseleave', () => {
+      document.getElementById('tiltBox').style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    document.getElementById('modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    const finalObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) startFireworks();
+      });
+    }, { threshold: 0.55 });
+    finalObserver.observe(document.getElementById('final'));
+
+    createPetals();
+    createHearts();
+  </script>
+</body>
+</html>
+```
